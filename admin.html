@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت المبدع</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#eef3f8;margin:0;padding:20px;color:#17324d}
+main{max-width:650px;margin:35px auto;background:white;padding:25px;border-radius:16px;box-shadow:0 5px 25px #0001}
+h1{color:#1263a0;text-align:center}
+input,button{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border:1px solid #ccd5df;border-radius:8px;font-size:16px}
+button{background:#1263a0;color:white;border:0;cursor:pointer}
+.secondary{background:#536779}
+#panel{display:none}
+#message{text-align:center;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<h1>پنل مدیریت المبدع</h1>
+<section id="login">
+<h3>ورود مدیر</h3>
+<input id="email" type="email" placeholder="ایمیل مدیر">
+<input id="password" type="password" placeholder="رمز عبور">
+<button onclick="login()">ورود به پنل</button>
+</section>
+<section id="panel">
+<h3>اطلاعات شرکت</h3>
+<input id="company" placeholder="نام شرکت">
+<input id="phone" placeholder="شماره تماس">
+<input id="contactEmail" placeholder="ایمیل شرکت">
+<input id="managers" placeholder="نام مدیران">
+<input id="location" placeholder="آدرس">
+<button onclick="save()">ذخیره تغییرات</button>
+<button class="secondary" onclick="logout()">خروج از حساب</button>
+</section>
+<p id="message"></p>
+</main>
+<script>
+const SUPABASE_URL = "https://ndkrthmhpunrcszykxlr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_k7lwkDVxBP5BnsgOy-UaKA_9CFdbipN";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+function message(t){document.getElementById("message").textContent=t;}
+
+async function login(){
+ const {error}=await db.auth.signInWithPassword({
+  email:document.getElementById("email").value.trim(),
+  password:document.getElementById("password").value
+ });
+ if(error){message("خطا در ورود: "+error.message);return;}
+ document.getElementById("login").style.display="none";
+ document.getElementById("panel").style.display="block";
+ await load();
+}
+
+async function load(){
+ const {data,error}=await db.from("company_settings").select("*").eq("id",1).single();
+ if(error){message("خطا در دریافت اطلاعات: "+error.message);return;}
+ document.getElementById("company").value=data.company_name||"";
+ document.getElementById("phone").value=data.phone||"";
+ document.getElementById("contactEmail").value=data.email||"";
+ document.getElementById("managers").value=data.managers||"";
+ document.getElementById("location").value=data.location||"";
+ message("به پنل مدیریت خوش آمدید.");
+}
+
+async function save(){
+ const values={
+  company_name:document.getElementById("company").value,
+  phone:document.getElementById("phone").value,
+  email:document.getElementById("contactEmail").value,
+  managers:document.getElementById("managers").value,
+  location:document.getElementById("location").value,
+  updated_at:new Date().toISOString()
+ };
+ const {error}=await db.from("company_settings").update(values).eq("id",1);
+ message(error?"خطا در ذخیره: "+error.message:"اطلاعات با موفقیت ذخیره شد.");
+}
+
+async function logout(){
+ await db.auth.signOut();
+ document.getElementById("panel").style.display="none";
+ document.getElementById("login").style.display="block";
+ message("از حساب خارج شدید.");
+}
+
+db.auth.getSession().then(async ({data})=>{
+ if(data.session){
+  document.getElementById("login").style.display="none";
+  document.getElementById("panel").style.display="block";
+  await load();
+ }
+});
+</script>
+</body>
+</html>
