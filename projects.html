@@ -1,0 +1,166 @@
+$("logoutBtn").onclick = async () => {
+  await db.auth.signOut();
+  location.reload();
+};
+
+async function uploadFile(file){
+  if(!file) return "";
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path = "projects/" + Date.now() + "-" +
+    Math.random().toString(36).slice(2) + "-" + safeName;
+
+  const {error} = await db.storage
+    .from("project-media")
+    .upload(path,file);
+
+  if(error) throw error;
+
+  const {data} = db.storage
+    .from("project-media")
+    .getPublicUrl(path);
+
+  return data.publicUrl;
+}
+
+$("saveBtn").onclick = async () => {
+  const title = $("title").value.trim();
+  const description = $("description").value.trim();
+  const location = $("location").value.trim();
+  const photo = $("photo").files[0];
+  const video = $("video").files[0];
+
+  if(!title){
+    message("لطفاً عنوان پروژه را وارد کنید.");
+    return;
+  }
+
+  if(!photo && !video){
+    message("لطفاً حداقل یک عکس یا ویدئو انتخاب کنید.");
+    return;
+  }
+
+  $("saveBtn").disabled = true;
+  message("در حال آپلود فایل‌ها و ثبت پروژه... لطفاً صبر کنید.");
+
+  try{
+    const imageUrl = await uploadFile(photo);
+    const videoUrl = await uploadFile(video);
+
+    const {error} = await db.from("projects").insert([{
+      title,
+      description,
+      location,
+      image_url:imageUrl,
+      video_url:videoUrl
+    }]);
+
+    if(error) throw error;
+
+    $("title").value = "";
+    $("description").value = "";
+    $("location").value = "";
+    $("photo").value = "";
+    $("video").value = "";
+
+    message("پروژه با موفقیت ثبت شد.");
+    await loadProjects();
+
+  }catch(error){
+    message("خطا در ثبت پروژه: " + error.message);
+  }
+
+  $("saveBtn").disabled = false;
+};
+
+function storagePath(url){
+  if(!url) return null;
+  const marker = "/object/public/project-media/";
+  const index = url.indexOf(marker);
+  if(index === -1) return null;
+
+  try{
+    return decodeURIComponent(url.substring(index + marker.length));
+  }catch(e){
+    return url.substring(index + marker.length);
+  }
+}
+
+async function loadProjects(){
+  $("projectsList").textContent = "در حال بارگذاری...";
+
+  const {data,error} = await db
+    .from("projects")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    $("projectsList").textContent = "خطا در دریافت پروژه‌ها: " + error.message;
+    return;
+  }
+
+  if(!data || data.length === 0){
+    $("projectsList").textContent = "هنوز پروژه‌ای ثبت نشده است.";
+    return;
+  }
+
+  $("projectsList").innerHTML = data.map(project => 
+    <div class="project">
+      <h3>${escapeHTML(project.title)}</h3>
+      <p>${escapeHTML(project.description)}</p>
+      <small>${escapeHTML(project.location)}</small>
+      ${project.image_url ? <img src="${escapeHTML(project.image_url)}" alt="عکس پروژه"> : ""}
+      ${project.video_url ? <video controls src="${escapeHTML(project.video_url)}"></video> : ""}
+      <p><button class="delete" onclick="deleteProject(${Number(project.id)})">حذف پروژه</button></p>
+    </div>
+  ).join("");
+}
+
+window.deleteProject = async (id) => {
+  if(!confirm("آیا از حذف این پروژه مطمئن هستید؟")) return;
+
+  const {data:project,error:readError} = await db
+    .from("projects")
+    .select("*")
+    .eq("id",id)
+    .single();
+
+  if(readError){
+    message("خطا در دریافت پروژه: " + readError.message);
+    return;
+  }
+
+  const paths = [storagePath(project.image_url),storagePath(project.video_url)]
+    .filter(Boolean);
+
+  if(paths.length){
+    const {error:storageError} = await db.storage
+      .from("project-media")
+      .remove(paths);
+
+    if(storageError){
+      message("حذف فایل‌ها ناموفق بود: " + storageError.message);
+      return;
+    }
+  }
+
+  const {error} = await db.from("projects").delete().eq("id",id);
+
+  if(error){
+    message("خطا در حذف پروژه: " + error.message);
+    return;
+  }
+
+  message("پروژه با موفقیت حذف شد.");
+  await loadProjects();
+};
+
+(async()=>{
+  const {data} = await db.auth.getSession();
+  if(data.session){
+    await checkAdmin(data.session.user);
+  }
+})();
+</script>
+</body>
+</html>
