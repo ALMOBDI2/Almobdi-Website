@@ -1,165 +1,201 @@
-$("logoutBtn").onclick = async () => {
-  await db.auth.signOut();
-  location.reload();
-};
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت پروژه‌ها | المبدع</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f1f5f9;color:#172554}
+header{background:#123b70;color:white;padding:24px;text-align:center}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:14px;margin-bottom:20px;box-shadow:0 3px 14px #0001}
+h2{color:#123b70;margin-top:0}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+button{border:0;border-radius:8px;padding:12px 20px;background:#1764aa;color:white;font:inherit;cursor:pointer}
+button:disabled{opacity:.5}
+.delete{background:#b42318}
+.hidden{display:none}
+.project{border:1px solid #ddd;padding:15px;border-radius:10px;margin-top:12px}
+.project img,.project video{width:100%;max-height:280px;object-fit:contain;background:#eee;margin-top:10px}
+#status{padding:12px;background:#eff6ff;border-radius:8px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+<h1>المبدع للمقاولات العامة</h1>
+<p>لوحة إدارة المشاريع</p>
+</header>
+<main>
+<section class="card" id="loginBox">
+<h2>دخول المدير</h2>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="رمز عبور">
+<button id="loginBtn">ورود به پنل</button>
+</section>
 
-async function uploadFile(file){
-  if(!file) return "";
+<div id="status">برای شروع وارد حساب مدیر شوید.</div>
 
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path = "projects/" + Date.now() + "-" +
-    Math.random().toString(36).slice(2) + "-" + safeName;
+<section class="card hidden" id="panel">
+<button id="logoutBtn" style="background:#475569">خروج</button>
+<h2>افزودن پروژه جدید</h2>
+<label>عنوان پروژه</label>
+<input id="title" placeholder="عنوان پروژه">
+<label>توضیحات پروژه</label>
+<textarea id="description" rows="4" placeholder="توضیحات پروژه"></textarea>
+<label>موقعیت پروژه</label>
+<input id="location" placeholder="اربیل، عراق">
+<label>عکس پروژه</label>
+<input id="photo" type="file" accept="image/*">
+<label>ویدئوی پروژه (اختیاری)</label>
+<input id="video" type="file" accept="video/*">
+<button id="saveBtn">ثبت و ذخیره پروژه</button>
+</section>
 
-  const {error} = await db.storage
-    .from("project-media")
-    .upload(path,file);
+<section class="card hidden" id="projectsBox">
+<h2>پروژه‌های ثبت‌شده</h2>
+<div id="projectsList">در حال بارگذاری...</div>
+</section>
+</main>
 
-  if(error) throw error;
+<script>
+const URL = "https://ndkrthmhpunrcszykxlr.supabase.co";
+const KEY = "sb_publishable_k7lwkDVxBP5BnsgOy-UaKA_9CFdbipN";
+const db = window.supabase.createClient(URL,KEY);
+const el = id => document.getElementById(id);
 
-  const {data} = db.storage
-    .from("project-media")
-    .getPublicUrl(path);
+function msg(text){el("status").textContent=text;}
 
-  return data.publicUrl;
+function safe(text){
+ return String(text || "").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-$("saveBtn").onclick = async () => {
-  const title = $("title").value.trim();
-  const description = $("description").value.trim();
-  const location = $("location").value.trim();
-  const photo = $("photo").files[0];
-  const video = $("video").files[0];
+async function checkAdmin(user){
+ const {data,error}=await db.from("admin_users")
+ .select("user_id").eq("user_id",user.id).maybeSingle();
 
-  if(!title){
-    message("لطفاً عنوان پروژه را وارد کنید.");
-    return;
-  }
+ if(error || !data){
+  msg("این حساب دسترسی مدیریت ندارد.");
+  await db.auth.signOut();
+  return;
+ }
 
-  if(!photo && !video){
-    message("لطفاً حداقل یک عکس یا ویدئو انتخاب کنید.");
-    return;
-  }
+ el("loginBox").classList.add("hidden");
+ el("panel").classList.remove("hidden");
+ el("projectsBox").classList.remove("hidden");
+ msg("ورود مدیر موفق بود.");
+ await loadProjects();
+}
 
-  $("saveBtn").disabled = true;
-  message("در حال آپلود فایل‌ها و ثبت پروژه... لطفاً صبر کنید.");
-
-  try{
-    const imageUrl = await uploadFile(photo);
-    const videoUrl = await uploadFile(video);
-
-    const {error} = await db.from("projects").insert([{
-      title,
-      description,
-      location,
-      image_url:imageUrl,
-      video_url:videoUrl
-    }]);
-
-    if(error) throw error;
-
-    $("title").value = "";
-    $("description").value = "";
-    $("location").value = "";
-    $("photo").value = "";
-    $("video").value = "";
-
-    message("پروژه با موفقیت ثبت شد.");
-    await loadProjects();
-
-  }catch(error){
-    message("خطا در ثبت پروژه: " + error.message);
-  }
-
-  $("saveBtn").disabled = false;
+el("loginBtn").onclick=async()=>{
+ const email=el("email").value.trim();
+ const password=el("password").value;
+ if(!email || !password){msg("ایمیل و رمز عبور را وارد کنید.");return;}
+ el("loginBtn").disabled=true;
+ msg("در حال ورود...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ el("loginBtn").disabled=false;
+ if(error){msg("خطا در ورود: "+error.message);return;}
+ await checkAdmin(data.user);
 };
 
-function storagePath(url){
-  if(!url) return null;
-  const marker = "/object/public/project-media/";
-  const index = url.indexOf(marker);
-  if(index === -1) return null;
+el("logoutBtn").onclick=async()=>{
+ await db.auth.signOut();
+ location.reload();
+};
 
-  try{
-    return decodeURIComponent(url.substring(index + marker.length));
-  }catch(e){
-    return url.substring(index + marker.length);
-  }
+async function upload(file){
+ if(!file)return "";
+ const name=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path="projects/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+name;
+ const {error}=await db.storage.from("project-media").upload(path,file);
+ if(error)throw error;
+ return db.storage.from("project-media").getPublicUrl(path).data.publicUrl;
+}el("saveBtn").onclick=async()=>{
+ const title=el("title").value.trim();
+ const description=el("description").value.trim();
+ const location=el("location").value.trim();
+ const photo=el("photo").files[0];
+ const video=el("video").files[0];
+
+ if(!title){msg("عنوان پروژه را وارد کنید.");return;}
+ if(!photo && !video){msg("حداقل یک عکس یا ویدئو انتخاب کنید.");return;}
+
+ el("saveBtn").disabled=true;
+ msg("در حال آپلود و ذخیره پروژه...");
+
+ try{
+  const image_url=await upload(photo);
+  const video_url=await upload(video);
+  const {error}=await db.from("projects").insert([{
+   title,description,location,image_url,video_url
+  }]);
+  if(error)throw error;
+
+  el("title").value="";
+  el("description").value="";
+  el("location").value="";
+  el("photo").value="";
+  el("video").value="";
+  msg("پروژه با موفقیت ثبت شد.");
+  await loadProjects();
+ }catch(error){
+  msg("خطا: "+error.message);
+ }
+ el("saveBtn").disabled=false;
+};
+
+function filePath(url){
+ if(!url)return null;
+ const marker="/object/public/project-media/";
+ const i=url.indexOf(marker);
+ return i<0?null:decodeURIComponent(url.slice(i+marker.length));
 }
 
 async function loadProjects(){
-  $("projectsList").textContent = "در حال بارگذاری...";
+ el("projectsList").textContent="در حال بارگذاری...";
+ const {data,error}=await db.from("projects")
+ .select("*").order("created_at",{ascending:false});
 
-  const {data,error} = await db
-    .from("projects")
-    .select("*")
-    .order("created_at",{ascending:false});
+ if(error){el("projectsList").textContent="خطا: "+error.message;return;}
+ if(!data.length){el("projectsList").textContent="هنوز پروژه‌ای ثبت نشده است.";return;}
 
-  if(error){
-    $("projectsList").textContent = "خطا در دریافت پروژه‌ها: " + error.message;
-    return;
-  }
-
-  if(!data || data.length === 0){
-    $("projectsList").textContent = "هنوز پروژه‌ای ثبت نشده است.";
-    return;
-  }
-
-  $("projectsList").innerHTML = data.map(project => 
-    <div class="project">
-      <h3>${escapeHTML(project.title)}</h3>
-      <p>${escapeHTML(project.description)}</p>
-      <small>${escapeHTML(project.location)}</small>
-      ${project.image_url ? <img src="${escapeHTML(project.image_url)}" alt="عکس پروژه"> : ""}
-      ${project.video_url ? <video controls src="${escapeHTML(project.video_url)}"></video> : ""}
-      <p><button class="delete" onclick="deleteProject(${Number(project.id)})">حذف پروژه</button></p>
-    </div>
-  ).join("");
+ el("projectsList").innerHTML=data.map(p=>
+ <div class="project">
+ <h3>${safe(p.title)}</h3>
+ <p>${safe(p.description)}</p>
+ <small>${safe(p.location)}</small>
+ ${p.image_url?<img src="${safe(p.image_url)}" alt="عکس پروژه">:""}
+ ${p.video_url?<video controls src="${safe(p.video_url)}"></video>:""}
+ <p><button class="delete" onclick="deleteProject(${Number(p.id)})">حذف پروژه</button></p>
+ </div>).join("");
 }
 
-window.deleteProject = async (id) => {
-  if(!confirm("آیا از حذف این پروژه مطمئن هستید؟")) return;
+window.deleteProject=async id=>{
+ if(!confirm("از حذف پروژه مطمئن هستید؟"))return;
 
-  const {data:project,error:readError} = await db
-    .from("projects")
-    .select("*")
-    .eq("id",id)
-    .single();
+ const {data:p,error:r}=await db.from("projects")
+ .select("*").eq("id",id).single();
+ if(r){msg("خطا: "+r.message);return;}
 
-  if(readError){
-    message("خطا در دریافت پروژه: " + readError.message);
-    return;
-  }
+ const paths=[filePath(p.image_url),filePath(p.video_url)].filter(Boolean);
+ if(paths.length){
+  const {error}=await db.storage.from("project-media").remove(paths);
+  if(error){msg("خطا در حذف فایل: "+error.message);return;}
+ }
 
-  const paths = [storagePath(project.image_url),storagePath(project.video_url)]
-    .filter(Boolean);
-
-  if(paths.length){
-    const {error:storageError} = await db.storage
-      .from("project-media")
-      .remove(paths);
-
-    if(storageError){
-      message("حذف فایل‌ها ناموفق بود: " + storageError.message);
-      return;
-    }
-  }
-
-  const {error} = await db.from("projects").delete().eq("id",id);
-
-  if(error){
-    message("خطا در حذف پروژه: " + error.message);
-    return;
-  }
-
-  message("پروژه با موفقیت حذف شد.");
-  await loadProjects();
+ const {error}=await db.from("projects").delete().eq("id",id);
+ if(error){msg("خطا در حذف پروژه: "+error.message);return;}
+ msg("پروژه حذف شد.");
+ await loadProjects();
 };
 
 (async()=>{
-  const {data} = await db.auth.getSession();
-  if(data.session){
-    await checkAdmin(data.session.user);
-  }
+ const {data}=await db.auth.getSession();
+ if(data.session)await checkAdmin(data.session.user);
 })();
 </script>
 </body>
