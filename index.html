@@ -1,677 +1,375 @@
-<!DOCTYPE html>
+[11/30/2026 7:33 PM] A Azizi: <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="المبدع للمقاولات العامة في أربيل، العراق. أعمال المقاولات والأنابيب وشبكات المياه والصرف الصحي.">
-<meta name="theme-color" content="#123b70">
-<title>المبدع للمقاولات العامة | Erbil</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المبدع للمقاولات العامة</title>
+<meta name="description" content="شركة المبدع للمقاولات العامة - أربيل، العراق">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
- --blue:#123b70;
- --blue2:#1764a5;
- --light:#eef5fc;
- --gold:#d6a84c;
- --text:#24364b;
- --muted:#64748b;
- --white:#fff;
-}
+:root{--blue:#0755b8;--cyan:#08a8e8;--ink:#102a4c;--muted:#60738b;--line:#dce8f5}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- font-family:Arial,Tahoma,sans-serif;
- color:var(--text);
- background:#fff;
- line-height:1.8;
-}
-a{text-decoration:none;color:inherit}
-button,select{font:inherit}
-.container{width:min(1160px,92%);margin:auto}
-header{
- position:sticky;top:0;z-index:20;
- background:#fff;
- box-shadow:0 2px 15px #102d4b12;
-}
-.nav{
- display:flex;align-items:center;justify-content:space-between;
- gap:20px;padding:13px 0;flex-wrap:wrap;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
- width:48px;height:48px;border-radius:12px;
- background:var(--blue);color:white;
- display:grid;place-items:center;
- font-size:25px;font-weight:bold;
- border:2px solid var(--gold);
-}
-.brand strong{display:block;color:var(--blue);font-size:18px}
-.brand small{color:var(--muted)}
-nav{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:#f7fbff;line-height:1.75}
+body:before{content:"";position:fixed;inset:0;background:url('./logo.png') center 52%/min(78vw,720px) auto no-repeat;opacity:.055;pointer-events:none;z-index:-1}
+header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.wrap{width:min(1120px,92%);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:bold;color:var(--blue)}
+.brand img{width:62px;height:62px;object-fit:contain;border-radius:50%}
+nav{display:flex;gap:15px;flex-wrap:wrap;align-items:center}
+a{color:var(--blue);text-decoration:none}
 nav a{font-size:14px;font-weight:bold}
-nav a:hover{color:var(--blue2)}
-#lang{
- border:1px solid #d7e1ed;border-radius:8px;
- padding:9px;background:white;color:var(--blue);
-}
-.hero{
- min-height:510px;
- display:flex;align-items:center;
- color:white;
- background:
- linear-gradient(90deg,rgba(9,37,70,.91),rgba(9,37,70,.72)),
- linear-gradient(135deg,#174c80,#0c294b);
- position:relative;overflow:hidden;
-}
-.hero:after{
- content:"";position:absolute;
- width:480px;height:480px;border:35px solid #ffffff0c;
- border-radius:50%;right:-120px;bottom:-230px;
-}
-.hero-content{max-width:760px;padding:85px 0;position:relative;z-index:1}
-.eyebrow{color:#f1c66e;font-weight:bold;letter-spacing:2px}
-.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.35;margin:12px 0}
-.hero p{font-size:18px;color:#e1eaf4;max-width:680px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{
- display:inline-block;padding:12px 23px;border-radius:8px;
- font-weight:bold;border:1px solid transparent;
- cursor:pointer;
-}
-.btn-gold{background:var(--gold);color:#172b40}
-.btn-outline{border-color:#ffffffa6;color:white}
-.btn-blue{background:var(--blue);color:white}
-section{padding:75px 0}
-.section-head{text-align:center;margin-bottom:35px}
-.section-head h2{color:var(--blue);font-size:32px;margin:0 0 8px}
-.section-head p{color:var(--muted);margin:0}
-.about-grid{
- display:grid;grid-template-columns:1.2fr .8fr;
- gap:35px;align-items:center;
-}
-.about-panel{
- background:var(--light);border-radius:16px;
- padding:30px;border-right:5px solid var(--gold);
-}
-.about-panel h3{color:var(--blue)}
-.check-list{padding:0 20px}
-.check-list li{margin:9px 0}
-.services{background:#f5f8fc}
-.grid{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:20px;
-}
-.service-card{
- background:white;border:1px solid #e3ebf4;
- padding:25px;border-radius:13px;
- transition:.2s;
-}
-.service-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px #123b7014}
-.service-icon{
- width:48px;height:48px;border-radius:12px;
- background:var(--light);display:grid;place-items:center;
- font-size:24px;margin-bottom:12px;
-}
-.service-card h3{color:var(--blue);margin:5px 0}
-.projects{background:#fff}
-.project-card{
- background:white;border:1px solid #e2e8f0;
- border-radius:13px;overflow:hidden;
- box-shadow:0 5px 18px #102d4b0b;
-}
-.project-media{
- width:100%;height:230px;object-fit:cover;display:block;background:#e8eef5;
-}
-.project-body{padding:18px}
-.project-body h3{margin:0 0 8px;color:var(--blue)}
-.project-body p{margin:5px 0;color:var(--muted)}
-.project-location{font-size:13px;color:var(--blue2)}
-.empty{
- grid-column:1/-1;text-align:center;
- padding:35px;background:var(--light);
- border-radius:12px;color:var(--muted);
-}
-.gallery{background:#f5f8fc}
-.contact-grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:18px;
-}
-.contact-item{
- background:var(--light);padding:22px;border-radius:12px;
-}
-.contact-item strong{display:block;color:var(--blue);margin-bottom:5px}
-.contact-item a{color:var(--blue2);direction:ltr;display:inline-block}
-.contact-cta{
- margin-top:30px;padding:30px;border-radius:15px;
- background:var(--blue);color:white;text-align:center;
-}
-.contact-cta h3{margin-top:0}
-footer{background:#0b294a;color:#dce8f5;padding:30px 0;text-align:center}
-footer p{margin:5px}
-.loading{color:var(--muted);text-align:center;padding:25px}
+select,input,textarea,button{font:inherit}
+select{border:1px solid var(--line);padding:8px;border-radius:10px;background:white;color:var(--ink)}
+.hero{padding:76px 0 64px;text-align:center;background:linear-gradient(135deg,#eaf5ffdd,#fffdf8dd)}
+.hero img{width:130px;height:130px;object-fit:contain}
+.hero h1{font-size:clamp(28px,5vw,48px);color:var(--blue);margin:12px 0}
+.hero p{max-width:760px;margin:0 auto;color:var(--muted)}
+section{padding:48px 0}
+.section-title{text-align:center;color:var(--blue);font-size:29px;margin:0 0 25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#ffffffed;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px #12345a0c}
+.project img,.project video{width:100%;max-height:280px;object-fit:cover;border-radius:12px;background:#eaf2fa}
+.project h3{color:var(--blue);margin:10px 0 4px}
+.muted{color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.contact-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-wrap:anywhere}
+footer{background:#092e62;color:white;text-align:center;padding:24px;margin-top:30px}
+button,.btn{background:var(--blue);color:white;border:0;border-radius:11px;padding:10px 17px;cursor:pointer;font-weight:bold}
+.btn.secondary,button.secondary{background:#eaf3ff;color:var(--blue);border:1px solid #c9def8}
+#admin{display:none;min-height:100vh;padding:24px 0;background:#f2f7fd}
+#admin .panel{max-width:850px;margin:auto;background:white;border:1px solid var(--line);border-radius:18px;padding:22px}
+.field{display:grid;gap:5px;margin:12px 0}
+.field input,.field textarea{width:100%;padding:11px;border:1px solid #cbd9e8;border-radius:10px;background:white;color:#102a4c}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.notice{padding:10px 13px;border-radius:10px;background:#eef6ff;color:#16477e;margin:12px 0;overflow-wrap:anywhere}
+.error{background:#fff0f0;color:#a32121}
 .hidden{display:none!important}
-@media(max-width:800px){
- .nav{justify-content:center}
- nav{justify-content:center}
- .about-grid{grid-template-columns:1fr}
- .grid{grid-template-columns:repeat(2,1fr)}
- .hero{min-height:440px}
-}
-@media(max-width:560px){
- nav{gap:10px}
- nav a{font-size:12px}
- .grid,.contact-grid{grid-template-columns:1fr}
- section{padding:55px 0}
- .hero-content{padding:65px 0}
- .hero p{font-size:16px}
-}
+@media(max-width:650px){nav{gap:9px}.brand img{width:48px;height:48px}.hero{padding:50px 0}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="container nav">
-  <a class="brand" href="#home">
-   <div class="logo">م</div>
-   <div>
-    <strong id="brandName">المبدع للمقاولات العامة</strong>
-    <small id="brandLocation">أربيل - العراق</small>
-   </div>
-  </a>
-
-  <nav>
-   <a href="#home" data-i="home">الرئيسية</a>
-   <a href="#about" data-i="about">من نحن</a>
-   <a href="#services" data-i="services">خدماتنا</a>
-   <a href="#projects" data-i="projects">المشاريع</a>
-   <a href="#gallery" data-i="gallery">المعرض</a>
-   <a href="#contact" data-i="contact">اتصل بنا</a>
-  </nav>
-
-  <select id="lang" aria-label="Language">
-   <option value="ar">العربية</option>
-   <option value="fa">فارسی</option>
-   <option value="ku">کوردی</option>
-   <option value="en">English</option>
-   <option value="tr">Türkçe</option>
-  </select>
- </div>
-</header>
-
+<div id="site">
+<header><div class="wrap top">
+<div class="brand"><img src="./logo.png" alt="شعار المبدع"><span id="brandName">المبدع للمقاولات العامة</span></div>
+<nav>
+<a href="#home" data-t="home">الرئيسية</a>
+<a href="#about" data-t="about">من نحن</a>
+<a href="#services" data-t="services">خدماتنا</a>
+[11/30/2026 7:33 PM] A Azizi: <a href="#projects" data-t="projects">المشاريع</a>
+<a href="#contact" data-t="contact">اتصل بنا</a>
+<select id="language" aria-label="Language">
+<option value="ar">العربية</option>
+<option value="fa">فارسی</option>
+<option value="ku">کوردی</option>
+<option value="en">English</option>
+<option value="tr">Türkçe</option>
+</select>
+</nav>
+</div></header>
 <main>
-
 <section class="hero" id="home">
- <div class="container">
-  <div class="hero-content">
-   <div class="eyebrow" data-i="eyebrow">الجودة • الثقة • الخبرة</div>
-   <h1 data-i="heroTitle">المبدع للمقاولات العامة</h1>
-   <p data-i="heroText">
-    خدمات المقاولات والأنابيب وشبكات المياه والصرف الصحي في أربيل والعراق.
-   </p>
-   <div class="actions">
-    <a href="#contact" class="btn btn-gold" data-i="quote">اطلب عرض سعر</a>
-    <a href="#projects" class="btn btn-outline" data-i="seeProjects">شاهد مشاريعنا</a>
-   </div>
-  </div>
- </div>
+<div class="wrap">
+<img src="./logo.png" alt="شعار شركة المبدع">
+<h1 id="heroName">المبدع للمقاولات العامة</h1>
+<p data-t="tagline">حلول متكاملة في المقاولات وشبكات المياه والصرف الصحي والأنابيب</p>
+</div>
 </section>
-
-<section id="about">
- <div class="container about-grid">
-  <div>
-   <div class="section-head" style="text-align:start;margin-bottom:15px">
-    <h2 data-i="aboutTitle">من نحن</h2>
-   </div>
-   <p data-i="aboutText">
-    شركة المبدع للمقاولات العامة تعمل في أربيل، العراق، وتقدم خدمات المقاولات وأعمال الأنابيب وشبكات المياه والصرف الصحي.
-   </p>
-   <ul class="check-list">
-    <li data-i="b1">متابعة العمل من البداية حتى التسليم</li>
-    <li data-i="b2">الاهتمام بجودة المواد والعمل</li>
-    <li data-i="b3">تنفيذ المشاريع الصغيرة والكبيرة</li>
-    <li data-i="b4">التواصل المباشر مع الإدارة</li>
-   </ul>
-  </div>
-  <div class="about-panel">
-   <h3 data-i="why">لماذا المبدع؟</h3>
-   <p data-i="whyText">الجودة في التنفيذ والالتزام بالمواعيد والتواصل الواضح مع العملاء.</p>
-   <p><strong data-i="management">الإدارة:</strong> <span id="managerValue">آسو و عبدالله</span></p>
-   <p><strong data-i="location">الموقع:</strong> <span id="locationValue">أربيل، العراق</span></p>
-  </div>
- </div>
-</section><section class="services" id="services">
- <div class="container">
-  <div class="section-head">
-   <h2 data-i="servicesTitle">خدماتنا</h2>
-   <p data-i="servicesIntro">خدمات التنفيذ والصيانة للمشاريع السكنية والتجارية.</p>
-  </div>
-  <div class="grid">
-   <article class="service-card">
-    <div class="service-icon">🏗️</div>
-    <h3 data-i="s1">المقاولات العامة</h3>
-    <p data-i="s1p">أعمال البناء والتجديد للمباني والفلل.</p>
-   </article>
-   <article class="service-card">
-    <div class="service-icon">🔧</div>
-    <h3 data-i="s2">أنابيب HDPE السوداء</h3>
-    <p data-i="s2p">تجهيز وتركيب الأنابيب السوداء وشبكات نقل المياه.</p>
-   </article>
-   <article class="service-card">
-    <div class="service-icon">🚰</div>
-    <h3 data-i="s3">أنابيب PVC البيضاء</h3>
-    <p data-i="s3p">تركيب أنابيب PVC لأعمال السباكة والصرف.</p>
-   </article>
-   <article class="service-card">
-    <div class="service-icon">💧</div>
-    <h3 data-i="s4">شبكات المياه والصرف الصحي</h3>
-    <p data-i="s4p">تنفيذ خطوط المياه والصرف الصحي والتوصيلات.</p>
-   </article>
-   <article class="service-card">
-    <div class="service-icon">🛠️</div>
-    <h3 data-i="s5">السباكة والصيانة</h3>
-    <p data-i="s5p">تركيب وإصلاح الأنابيب والصنابير والمضخات.</p>
-   </article>
-   <article class="service-card">
-    <div class="service-icon">🏠</div>
-    <h3 data-i="s6">أعمال الفلل والمباني</h3>
-    <p data-i="s6p">تنفيذ الأعمال وفق احتياجات المشروع.</p>
-   </article>
-  </div>
- </div>
-</section>
-
-<section class="projects" id="projects">
- <div class="container">
-  <div class="section-head">
-   <h2 data-i="projectsTitle">مشاريعنا وأعمالنا</h2>
-   <p data-i="projectsIntro">تعرفوا على المشاريع التي تنفذها شركة المبدع.</p>
-  </div>
-  <div class="grid" id="projectList">
-   <div class="loading" data-i="loading">جاري تحميل المشاريع...</div>
-  </div>
- </div>
-</section>
-
-<section class="gallery" id="gallery">
- <div class="container">
-  <div class="section-head">
-   <h2 data-i="galleryTitle">معرض الأعمال</h2>
-   <p data-i="galleryText">صور ومقاطع من مشاريعنا وأعمالنا.</p>
-  </div>
-  <div class="grid" id="galleryList">
-   <div class="loading" data-i="loading">جاري تحميل الصور...</div>
-  </div>
- </div>
-</section>
-
-<section id="contact">
- <div class="container">
-  <div class="section-head">
-   <h2 data-i="contactTitle">اتصل بنا</h2>
-   <p data-i="contactText">للمعلومات وطلبات الأسعار تواصلوا مباشرة مع الإدارة.</p>
-  </div>
-
-  <div class="contact-grid">
-   <div class="contact-item">
-    <strong data-i="phone">الهاتف</strong>
-    <a id="phoneLink" href="tel:07504554780">07504554780</a>
-   </div>
-   <div class="contact-item">
-    <strong data-i="email">البريد الإلكتروني</strong>
-    <a id="emailLink" href="mailto:asohueen1983@gmail.com">asohueen1983@gmail.com</a>
-   </div>
-   <div class="contact-item">
-    <strong data-i="management">الإدارة</strong>
-    <span id="managerContact">آسو و عبدالله</span>
-   </div>
-   <div class="contact-item">
-    <strong data-i="location">الموقع</strong>
-    <span id="locationContact">أربيل، العراق</span>
-   </div>
-  </div>
-
-  <div class="contact-cta">
-   <h3 data-i="ready">هل لديكم مشروع جديد؟</h3>
-   <p data-i="readyText">يسعدنا التواصل معكم ومناقشة احتياجات مشروعكم.</p>
-   <a class="btn btn-gold" id="callButton" href="tel:07504554780" data-i="call">اتصل بنا الآن</a>
-  </div>
- </div>
-</section>
-
+<section id="about"><div class="wrap">
+<h2 class="section-title" data-t="about">من نحن</h2>
+<p id="aboutText" class="card" data-t="aboutText">شركة المبدع للمقاولات العامة، نقدم خدمات المقاولات وتنفيذ شبكات المياه والصرف الصحي وأعمال الأنابيب والصيانة في أربيل والعراق.</p>
+</div></section>
+<section id="services"><div class="wrap">
+<h2 class="section-title" data-t="services">خدماتنا</h2>
+<div class="cards">
+<div class="card"><h3 data-t="s1">المقاولات العامة</h3><p data-t="s1d">تنفيذ أعمال البناء والمشاريع.</p></div>
+<div class="card"><h3 data-t="s2">شبكات المياه</h3><p data-t="s2d">تنفيذ وصيانة شبكات المياه والأنابيب.</p></div>
+<div class="card"><h3 data-t="s3">الصرف الصحي</h3><p data-t="s3d">تنفيذ خطوط الصرف الصحي والأنابيب.</p></div>
+<div class="card"><h3 data-t="s4">الأنابيب والصيانة</h3><p data-t="s4d">تركيب أنابيب HDPE وPVC وأعمال الصيانة.</p></div>
+</div>
+</div></section>
+<section id="projects"><div class="wrap">
+<h2 class="section-title" data-t="projects">المشاريع</h2>
+<div id="projectList" class="cards"><p class="muted" data-t="loading">جارٍ تحميل المشاريع...</p></div>
+<div id="publicError" class="notice error hidden"></div>
+</div></section>
+<section id="contact"><div class="wrap">
+<h2 class="section-title" data-t="contact">اتصل بنا</h2>
+<div class="contact-grid">
+<div class="contact-item"><b data-t="company">الشركة</b><div id="contactName">المبدع للمقاولات العامة</div></div>
+<div class="contact-item"><b data-t="phone">الهاتف</b><div id="contactPhone">07504554780</div></div>
+<div class="contact-item"><b data-t="email">البريد الإلكتروني</b><div id="contactEmail">asohueen1983@gmail.com</div></div>
+<div class="contact-item"><b data-t="address">العنوان</b><div id="contactAddress">أربيل، العراق</div></div>
+<div class="contact-item"><b data-t="managers">الإدارة</b><div id="contactManagers">آسو و عبدالله</div></div>
+</div>
+</div></section>
 </main>
+<footer>© <span id="year"></span> <span id="footerName">المبدع للمقاولات العامة</span></footer>
+</div>
 
-<footer>
- <div class="container">
-  <p id="footerName">المبدع للمقاولات العامة</p>
-  <p>© <span id="year"></span> <span data-i="rights">جميع الحقوق محفوظة</span></p>
- </div>
-</footer>
+<div id="admin"><div class="wrap"><div class="panel">
+<h2 style="color:#0755b8;margin-top:0">لوحة إدارة شركة المبدع</h2>
+<p class="muted">تسجيل الدخول مطلوب لإدارة بيانات الشركة والمشاريع.</p>
+<div id="loginBox">
+<div class="field"><label>البريد الإلكتروني</label><input id="loginEmail" type="email" autocomplete="username"></div>
+<div class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
+<button id="loginBtn">دخول</button>
+</div>
+<div id="adminArea" class="hidden">
+<div class="notice" id="adminStatus">تم تسجيل الدخول.</div>
+<h3>بيانات الشركة</h3>
+<div class="row">
+<div class="field"><label>اسم الشركة</label><input id="companyName"></div>
+<div class="field"><label>رقم الهاتف</label><input id="companyPhone"></div>
+<div class="field"><label>البريد الإلكتروني</label><input id="companyEmail"></div>
+<div class="field"><label>العنوان</label><input id="companyLocation"></div>
+<div class="field"><label>أسماء الإدارة</label><input id="companyManagers"></div>
+</div>
+<button id="saveCompany">حفظ بيانات الشركة</button>
+<hr style="border:0;border-top:1px solid #dce8f5;margin:25px 0">
+<h3>إضافة مشروع وصورة أو فيديو</h3>
+<div class="field"><label>اسم المشروع</label><input id="projectTitle"></div>
+[11/30/2026 7:33 PM] A Azizi: <div class="field"><label>وصف المشروع</label><textarea id="projectDescription" rows="3"></textarea></div>
+<div class="field"><label>الموقع</label><input id="projectLocation"></div>
+<div class="field"><label>اختيار صورة أو فيديو</label><input id="projectFile" type="file" accept="image/*,video/*"></div>
+<button id="addProject">رفع وإضافة المشروع</button>
+<div id="uploadStatus" class="notice">اختر ملفاً ثم اضغط رفع وإضافة المشروع.</div>
+<h3>المشاريع المنشورة</h3>
+<div id="adminProjects" class="cards"></div>
+<button class="secondary" id="logoutBtn">تسجيل الخروج</button>
+</div>
+<div id="adminError" class="notice error hidden"></div>
+<p style="margin-top:24px"><a href="./" class="btn secondary">العودة إلى الموقع</a></p>
+</div></div></div>
 
 <script>
-const SUPABASE_URL = "https://ndkrthmhpunrcszykxlr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_k7lwkDVxBP5BnsgOy-UaKA_9CFdbipN";
+const SUPABASE_URL='https://ndkrthmhpunrcszykxlr.supabase.co';
+const SUPABASE_KEY='sb_publishable_k7lwkDVxBP5BnsgOy-UaKA_9CFdbipN';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-const translations = {
- ar:{
- home:"الرئيسية",about:"من نحن",services:"خدماتنا",projects:"المشاريع",gallery:"المعرض",contact:"اتصل بنا",eyebrow:"الجودة • الثقة • الخبرة",heroTitle:"المبدع للمقاولات العامة",
- heroText:"خدمات المقاولات والأنابيب وشبكات المياه والصرف الصحي في أربيل والعراق.",
- quote:"اطلب عرض سعر",seeProjects:"شاهد مشاريعنا",
- aboutTitle:"من نحن",aboutText:"شركة المبدع للمقاولات العامة تعمل في أربيل، العراق، وتقدم خدمات المقاولات وأعمال الأنابيب وشبكات المياه والصرف الصحي.",
- b1:"متابعة العمل من البداية حتى التسليم",b2:"الاهتمام بجودة المواد والعمل",b3:"تنفيذ المشاريع الصغيرة والكبيرة",b4:"التواصل المباشر مع الإدارة",
- why:"لماذا المبدع؟",whyText:"الجودة في التنفيذ والالتزام بالمواعيد والتواصل الواضح مع العملاء.",
- management:"الإدارة",location:"الموقع",
- servicesTitle:"خدماتنا",servicesIntro:"خدمات التنفيذ والصيانة للمشاريع السكنية والتجارية.",
- s1:"المقاولات العامة",s1p:"أعمال البناء والتجديد للمباني والفلل.",
- s2:"أنابيب HDPE السوداء",s2p:"تجهيز وتركيب الأنابيب السوداء وشبكات نقل المياه.",
- s3:"أنابيب PVC البيضاء",s3p:"تركيب أنابيب PVC لأعمال السباكة والصرف.",
- s4:"شبكات المياه والصرف الصحي",s4p:"تنفيذ خطوط المياه والصرف الصحي والتوصيلات.",
- s5:"السباكة والصيانة",s5p:"تركيب وإصلاح الأنابيب والصنابير والمضخات.",
- s6:"أعمال الفلل والمباني",s6p:"تنفيذ الأعمال وفق احتياجات المشروع.",
- projectsTitle:"مشاريعنا وأعمالنا",projectsIntro:"تعرفوا على المشاريع التي تنفذها شركة المبدع.",
- galleryTitle:"معرض الأعمال",galleryText:"صور ومقاطع من مشاريعنا وأعمالنا.",
- contactTitle:"اتصل بنا",contactText:"للمعلومات وطلبات الأسعار تواصلوا مباشرة مع الإدارة.",
- phone:"الهاتف",email:"البريد الإلكتروني",ready:"هل لديكم مشروع جديد؟",
- readyText:"يسعدنا التواصل معكم ومناقشة احتياجات مشروعكم.",call:"اتصل بنا الآن",
- rights:"جميع الحقوق محفوظة",loading:"جاري التحميل...",noProjects:"لا توجد مشاريع منشورة حالياً.",
- project:"مشروع",error:"تعذر تحميل المشاريع حالياً.",noMedia:"مشروع من أعمال الشركة"
- },
- fa:{
- home:"خانه",about:"درباره ما",services:"خدمات",projects:"پروژه‌ها",gallery:"گالری",contact:"تماس با ما",
- eyebrow:"کیفیت • اعتماد • تجربه",heroTitle:"المبدع؛ پیمانکاری عمومی",
- heroText:"خدمات پیمانکاری، لوله‌کشی و اجرای شبکه‌های آب و فاضلاب در اربیل و عراق.",
- quote:"درخواست قیمت",seeProjects:"مشاهده پروژه‌ها",
- aboutTitle:"درباره ما",aboutText:"شرکت پیمانکاری عمومی المبدع در اربیل عراق فعالیت می‌کند و خدمات پیمانکاری، لوله‌کشی و شبکه‌های آب و فاضلاب ارائه می‌دهد.",
- b1:"پیگیری کار از آغاز تا تحویل",b2:"توجه به کیفیت مصالح و اجرا",b3:"اجرای پروژه‌های کوچک و بزرگ",b4:"ارتباط مستقیم با مدیریت",
- why:"چرا المبدع؟",whyText:"کیفیت اجرا، پایبندی به زمان‌بندی و ارتباط شفاف با مشتریان.",
- management:"مدیریت",location:"موقعیت",
- servicesTitle:"خدمات ما",servicesIntro:"خدمات اجرا و نگهداری پروژه‌های مسکونی و تجاری.",
- s1:"پیمانکاری عمومی",s1p:"ساخت و بازسازی ساختمان و ویلا.",
- s2:"لوله‌های مشکی HDPE",s2p:"تأمین و نصب لوله‌های مشکی و شبکه انتقال آب.",
- s3:"لوله‌های سفید PVC",s3p:"اجرای لوله‌های PVC برای لوله‌کشی و فاضلاب.",
- s4:"شبکه آب و فاضلاب",s4p:"اجرای خطوط آب، فاضلاب و اتصالات.",
- s5:"لوله‌کشی و تعمیرات",s5p:"نصب و تعمیر لوله، شیرآلات و پمپ.",
- s6:"ساختمان و ویلا",s6p:"اجرای کار بر اساس نیاز پروژه.",
- projectsTitle:"پروژه‌ها و فعالیت‌ها",projectsIntro:"با پروژه‌های شرکت المبدع آشنا شوید.",
- galleryTitle:"گالری پروژه‌ها",galleryText:"تصاویر و ویدئوهای پروژه‌ها و فعالیت‌های ما.",
- contactTitle:"تماس با ما",contactText:"برای اطلاعات و درخواست قیمت مستقیماً با مدیریت تماس بگیرید.",
- phone:"تلفن",email:"ایمیل",ready:"پروژه جدیدی دارید؟",
- readyText:"خوشحال می‌شویم درباره نیازهای پروژه شما گفت‌وگو کنیم.",call:"همین حالا تماس بگیرید",
- rights:"تمامی حقوق محفوظ است",loading:"در حال بارگذاری...",noProjects:"هنوز پروژه‌ای منتشر نشده است.",
- project:"پروژه",error:"فعلاً بارگذاری پروژه‌ها امکان‌پذیر نیست.",noMedia:"پروژه‌ای از فعالیت‌های شرکت"
- },
- ku:{
- home:"سەرەتا",about:"دەربارەمان",services:"خزمەتگوزارییەکان",projects:"پڕۆژەکان",gallery:"گالەری",contact:"پەیوەندیمان",
- eyebrow:"کوالێتی • متمانە • ئەزموون",heroTitle:"المبدع بۆ گرێبەستی گشتی",heroText:"خزمەتگوزاری گرێبەست، بۆڕی و تۆڕی ئاو و ئاوی پیس لە هەولێر و عێراق.",
- quote:"داوای نرخ بکە",seeProjects:"بینینی پڕۆژەکان",
- aboutTitle:"دەربارەمان",aboutText:"کۆمپانیای المبدع لە هەولێر کار دەکات و خزمەتگوزاری گرێبەست، بۆڕی و تۆڕی ئاو و ئاوی پیس پێشکەش دەکات.",
- b1:"چاودێری کار لە سەرەتاوە تا تەواوبوون",b2:"گرنگیدان بە کوالێتی کەرەستە و کار",b3:"جێبەجێکردنی پڕۆژەی بچووک و گەورە",b4:"پەیوەندی ڕاستەوخۆ لەگەڵ بەڕێوەبەرایەتی",
- why:"بۆچی المبدع؟",whyText:"کوالێتی کار، پابەندبوون بە کات و پەیوەندی ڕوون لەگەڵ کڕیاران.",
- management:"بەڕێوەبەرایەتی",location:"شوێن",
- servicesTitle:"خزمەتگوزارییەکانمان",servicesIntro:"خزمەتگوزاری جێبەجێکردن و چاکسازی بۆ پڕۆژە نیشتەجێبوون و بازرگانییەکان.",
- s1:"گرێبەستی گشتی",s1p:"بنیاتنان و نوێکردنەوەی بینا و ڤێلا.",
- s2:"بۆڕی ڕەشی HDPE",s2p:"دابینکردن و دامەزراندنی بۆڕی ڕەش و تۆڕی گواستنەوەی ئاو.",
- s3:"بۆڕی سپی PVC",s3p:"دامەزراندنی بۆڕی PVC بۆ ئاودەست و ئاوی پیس.",
- s4:"تۆڕی ئاو و ئاوی پیس",s4p:"جێبەجێکردنی هێڵی ئاو و ئاوی پیس.",
- s5:"لوله‌کێشی و چاکسازی",s5p:"دامەزراندن و چاککردنی بۆڕی و پەمپ و شیر.",
- s6:"کاری ڤێلا و بینا",s6p:"جێبەجێکردنی کار بەپێی پێویستی پڕۆژە.",
- projectsTitle:"پڕۆژە و کارەکانمان",projectsIntro:"ئاشنابن بە پڕۆژەکانی کۆمپانیای المبدع.",
- galleryTitle:"گالەری کارەکان",galleryText:"وێنە و ڤیدیۆی پڕۆژەکانمان.",
- contactTitle:"پەیوەندیمان پێوە بکەن",contactText:"بۆ زانیاری و داوای نرخ ڕاستەوخۆ پەیوەندی بە بەڕێوەبەرایەتی بکەن.",
- phone:"تەلەفۆن",email:"ئیمەیڵ",ready:"پڕۆژەیەکی نوێتان هەیە؟",
- readyText:"خۆشحاڵ دەبین گفتوگۆ لەسەر پێویستییەکانی پڕۆژەکەتان بکەین.",call:"ئێستا پەیوەندی بکەن",
- rights:"هەموو مافەکان پارێزراون",loading:"بارکردن...",noProjects:"هێشتا هیچ پڕۆژەیەک بڵاونەکراوەتەوە.",
- project:"پڕۆژە",error:"ئێستا ناتوانرێت پڕۆژەکان باربکرێن.",noMedia:"پڕۆژەیەک لە کارەکانی کۆمپانیا"
- },
- en:{
- home:"Home",about:"About",services:"Services",projects:"Projects",gallery:"Gallery",contact:"Contact",
- eyebrow:"QUALITY • TRUST • EXPERIENCE",heroTitle:"Al-Mobdia General Contracting",
- heroText:"Contracting, piping, water network and sewage services in Erbil and Iraq.",
- quote:"Request a Quote",seeProjects:"View Projects",
- aboutTitle:"About Us",aboutText:"Al-Mobdia General Contracting operates in Erbil, Iraq, providing contracting, piping, water network and sewage services.",
- b1:"Work supervision from start to delivery",b2:"Focus on quality materials and workmanship",b3:"Small and large project execution",b4:"Direct communication with management",
- why:"Why Al-Mobdia?",whyText:"Quality workmanship, reliable scheduling and clear communication with clients.",
- management:"Management",location:"Location",
- servicesTitle:"Our Services",servicesIntro:"Construction and maintenance services for residential and commercial projects.",
- s1:"General Contracting",s1p:"Building construction and renovation.",
- s2:"Black HDPE Pipes",s2p:"Supply and installation of black pipes and water transmission networks.",
- s3:"White PVC Pipes",s3p:"PVC piping for plumbing and drainage.",
- s4:"Water and Sewage Networks",s4p:"Water lines, sewage networks and connections.",
- s5:"Plumbing and Maintenance",s5p:"Installation and repair of pipes, taps and pumps.",
- s6:"Villa and Building Works",s6p:"Work delivered according to project requirements.",
- projectsTitle:"Our Projects",projectsIntro:"Discover projects delivered by Al-Mobdia.",
- galleryTitle:"Work Gallery",galleryText:"Photos and videos from our projects.",
- contactTitle:"Contact Us",contactText:"Contact our management directly for information and quotations.",
- phone:"Phone",email:"Email",ready:"Have a new project?",
- readyText:"We would be pleased to discuss your project requirements.",call:"Call Us Now",
- rights:"All rights reserved",loading:"Loading...",noProjects:"No projects have been published yet.",
- project:"Project",error:"Projects could not be loaded right now.",noMedia:"A project by our company"},
- tr:{
- home:"Ana Sayfa",about:"Hakkımızda",services:"Hizmetler",projects:"Projeler",gallery:"Galeri",contact:"İletişim",
- eyebrow:"KALİTE • GÜVEN • DENEYİM",heroTitle:"Al-Mobdia Genel Müteahhitlik",
- heroText:"Erbil ve Irak'ta taahhüt, boru, su şebekesi ve kanalizasyon hizmetleri.",
- quote:"Teklif İsteyin",seeProjects:"Projelerimizi Görün",
- aboutTitle:"Hakkımızda",aboutText:"Al-Mobdia Genel Müteahhitlik, Erbil Irak'ta faaliyet gösterir; taahhüt, boru, su ve kanalizasyon hizmetleri sunar.",
- b1:"Başlangıçtan teslimata iş takibi",b2:"Malzeme ve işçilik kalitesine önem",b3:"Küçük ve büyük projeler",b4:"Yönetimle doğrudan iletişim",
- why:"Neden Al-Mobdia?",whyText:"Kaliteli işçilik, zamanında teslim ve müşterilerle açık iletişim.",
- management:"Yönetim",location:"Konum",
- servicesTitle:"Hizmetlerimiz",servicesIntro:"Konut ve ticari projeler için uygulama ve bakım hizmetleri.",
- s1:"Genel müteahhitlik",s1p:"Bina ve villa inşaatı ve yenileme işleri.",
- s2:"Siyah HDPE borular",s2p:"Siyah boru ve su iletim şebekelerinin temini ve montajı.",
- s3:"Beyaz PVC borular",s3p:"Tesisat ve drenaj için PVC boru uygulamaları.",
- s4:"Su ve kanalizasyon şebekeleri",s4p:"Su hatları, kanalizasyon ve bağlantı işleri.",
- s5:"Tesisat ve bakım",s5p:"Boru, musluk, pompa ve bağlantıların montajı ve onarımı.",
- s6:"Villa ve bina işleri",s6p:"Proje ihtiyaçlarına göre uygulama.",
- projectsTitle:"Projelerimiz ve Çalışmalarımız",projectsIntro:"Al-Mobdia projelerini keşfedin.",
- galleryTitle:"Çalışma Galerisi",galleryText:"Projelerimizden fotoğraf ve videolar.",
- contactTitle:"Bize Ulaşın",contactText:"Bilgi ve fiyat teklifi için yönetimle doğrudan iletişime geçin.",
- phone:"Telefon",email:"E-posta",ready:"Yeni bir projeniz mi var?",
- readyText:"Proje ihtiyaçlarınızı görüşmekten memnuniyet duyarız.",call:"Hemen arayın",
- rights:"Tüm hakları saklıdır",loading:"Yükleniyor...",noProjects:"Henüz proje yayınlanmadı.",
- project:"Proje",error:"Projeler şu anda yüklenemiyor.",noMedia:"Şirketimizin bir projesi"
- }
+const translations={
+ar:{home:'الرئيسية',about:'من نحن',services:'خدماتنا',projects:'المشاريع',contact:'اتصل بنا',tagline:'حلول متكاملة في المقاولات وشبكات المياه والصرف الصحي والأنابيب',aboutText:'شركة المبدع للمقاولات العامة، نقدم خدمات المقاولات وتنفيذ شبكات المياه والصرف الصحي وأعمال الأنابيب والصيانة في أربيل والعراق.',s1:'المقاولات العامة',s1d:'تنفيذ أعمال البناء والمشاريع.',s2:'شبكات المياه',s2d:'تنفيذ وصيانة شبكات المياه والأنابيب.',s3:'الصرف الصحي',s3d:'تنفيذ خطوط الصرف الصحي والأنابيب.',s4:'الأنابيب والصيانة',s4d:'تركيب أنابيب HDPE وPVC وأعمال الصيانة.',loading:'جارٍ تحميل المشاريع...',company:'الشركة',phone:'الهاتف',email:'البريد الإلكتروني',address:'العنوان',managers:'الإدارة',noProjects:'لا توجد مشاريع منشورة حالياً.'},
+fa:{home:'خانه',about:'درباره ما',services:'خدمات ما',projects:'پروژه‌ها',contact:'تماس با ما',tagline:'خدمات پیمانکاری، شبکه آب و فاضلاب و لوله‌کشی',aboutText:'شرکت پیمانکاری عمومی المبدع، ارائه‌دهنده خدمات ساخت‌وساز، شبکه آب و فاضلاب و نصب و نگهداری لوله در اربیل و عراق.',s1:'پیمانکاری عمومی',s1d:'اجرای پروژه‌های ساختمانی.',s2:'شبکه آب',s2d:'اجرا و نگهداری شبکه آب و لوله.',s3:'فاضلاب',s3d:'اجرای خطوط فاضلاب و لوله‌ها.',s4:'لوله و تعمیرات',s4d:'نصب لوله‌های HDPE و PVC و تعمیرات.',loading:'در حال بارگذاری پروژه‌ها...',company:'شرکت',phone:'تلفن',email:'ایمیل',address:'آدرس',managers:'مدیریت',noProjects:'هنوز پروژه‌ای منتشر نشده است.'},
+ku:{home:'سەرەکی',about:'دەربارەمان',services:'خزمەتگوزارییەکان',projects:'پرۆژەکان',contact:'پەیوەندیمان پێوە بکە',tagline:'خزمەتگوزاری گرێبەستکاری و تۆڕی ئاو و ئاودەست',aboutText:'کۆمپانیای المبدع خزمەتگوزاری بیناسازی و تۆڕی ئاو و ئاودەست و دابینکردنی بۆری پێشکەش دەکات.',s1:'گرێبەستکاری گشتی',s1d:'جێبەجێکردنی پرۆژەکانی بیناسازی.',s2:'تۆڕی ئاو',s2d:'جێبەجێکردن و چاککردنی تۆڕی ئاو.',s3:'ئاودەست',s3d:'جێبەجێکردنی هێڵەکانی ئاودەست.',s4:'بۆری و چاکسازی',s4d:'دامەزراندنی بۆری HDPE و PVC.',loading:'پرۆژەکان بار دەکرێن...',company:'کۆمپانیا',phone:'تەلەفۆن',email:'ئیمەیڵ',address:'ناونیشان',managers:'بەڕێوەبەرایەتی',noProjects:'هێشتا هیچ پرۆژەیەک بڵاو نەکراوەتەوە.'},
+en:{home:'Home',about:'About',services:'Services',projects:'Projects',contact:'Contact',tagline:'General contracting, water networks, sewage systems and piping solutions.',aboutText:'Al-Mobdia General Contracting provides construction, water and sewage network, piping and maintenance services in Erbil and Iraq.',s1:'General Contracting',s1d:'Construction and project execution.',s2:'Water Networks',s2d:'Water network installation and maintenance.',s3:'Sewage Systems',s3d:'Sewage lines and pipe installation.',s4:'Piping & Maintenance',s4d:'HDPE and PVC pipe installation and maintenance.',loading:'Loading projects...',company:'Company',phone:'Phone',email:'Email',address:'Address',managers:'Management',noProjects:'No projects have been published yet.'},
+[11/30/2026 7:33 PM] A Azizi: tr:{home:'Ana Sayfa',about:'Hakkımızda',services:'Hizmetler',projects:'Projeler',contact:'İletişim',tagline:'Genel müteahhitlik, su şebekeleri, kanalizasyon ve boru çözümleri.',aboutText:'Al-Mobdia Genel Müteahhitlik, Erbil ve Irak genelinde inşaat, su ve kanalizasyon şebekeleri, boru ve bakım hizmetleri sunar.',s1:'Genel Müteahhitlik',s1d:'İnşaat ve proje uygulaması.',s2:'Su Şebekeleri',s2d:'Su şebekelerinin kurulumu ve bakımı.',s3:'Kanalizasyon',s3d:'Kanalizasyon hatları ve boru işleri.',s4:'Boru ve Bakım',s4d:'HDPE ve PVC boru montajı ve bakım.',loading:'Projeler yükleniyor...',company:'Şirket',phone:'Telefon',email:'E-posta',address:'Adres',managers:'Yönetim',noProjects:'Henüz proje yayınlanmadı.'}
 };
-
-let currentLang="ar";
-let company={
- company_name:"المبدع للمقاولات العامة",
- phone:"07504554780",
- email:"asohueen1983@gmail.com",
- managers:"آسو و عبدالله",
- location:"أربيل، العراق"
-};
-
-function t(key){
- return translations[currentLang]?.[key]  translations.ar[key]  key;
-}
 
 function setLanguage(lang){
- if(!translations[lang]) lang="ar";
- currentLang=lang;
- document.documentElement.lang=lang;
- document.documentElement.dir=["ar","fa","ku"].includes(lang)?"rtl":"ltr";
-
- document.querySelectorAll("[data-i]").forEach(node=>{
-  const key=node.getAttribute("data-i");
-  node.textContent=t(key);
- });
-
- document.getElementById("lang").value=lang;
- try{localStorage.setItem("mobdia_lang",lang)}catch(e){}
-}
-
-document.getElementById("lang").addEventListener("change",e=>{
- setLanguage(e.target.value);
- renderProjects(window.savedProjects || []);
+const t=translations[lang]||translations.ar;
+document.documentElement.lang=lang;
+document.documentElement.dir=['ar','fa','ku'].includes(lang)?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(el=>{
+const k=el.dataset.t;
+if(t[k])el.textContent=t[k];
 });
-
-function applyCompany(){
- document.getElementById("brandName").textContent=company.company_name;
- document.getElementById("footerName").textContent=company.company_name;
- document.getElementById("brandLocation").textContent=company.location;
- document.getElementById("managerValue").textContent=company.managers;
- document.getElementById("managerContact").textContent=company.managers;
- document.getElementById("locationValue").textContent=company.location;
- document.getElementById("locationContact").textContent=company.location;
-
- const phone=company.phone || "";
- const email=company.email || "";
-
- const phoneLink=document.getElementById("phoneLink");
- phoneLink.textContent=phone;
- phoneLink.href="tel:"+phone.replace(/[^\d+]/g,"");
-
- document.getElementById("callButton").href="tel:"+phone.replace(/[^\d+]/g,"");
-
- const emailLink=document.getElementById("emailLink");
- emailLink.textContent=email;
- emailLink.href="mailto:"+email;
+localStorage.setItem('alLanguage',lang);
 }
+$('language').addEventListener('change',e=>setLanguage(e.target.value));
+setLanguage(localStorage.getItem('alLanguage')||'ar');
+$('language').value=localStorage.getItem('alLanguage')||'ar';
+$('year').textContent=new Date().getFullYear();
+
+function showError(id,msg){$(id).textContent=msg;$(id).classList.remove('hidden')}
+function clearError(id){$(id).classList.add('hidden');$(id).textContent=''}
+function safeText(v){return v==null?'':String(v)}
 
 async function loadCompany(){
- try{
-  const {data,error}=await db
-   .from("company_settings")
-   .select("company_name,phone,email,managers,location")
-   .eq("id",1)
-   .maybeSingle();if(error) throw error;
-  if(data){
-   company={...company,...data};
-   applyCompany();
-  }
- }catch(error){
-  console.error("Company settings:",error.message);
- }
-}
-
-function makeProjectCard(project, galleryMode=false){
- const card=document.createElement("article");
- card.className="project-card";
-
- const mediaUrl=project.image_url || project.video_url;
-
- if(mediaUrl){
-  let media;
-  if(project.video_url){
-   media=document.createElement("video");
-   media.src=project.video_url;
-   media.controls=true;
-   media.preload="metadata";
-  }else{
-   media=document.createElement("img");
-   media.src=project.image_url;
-   media.alt=project.title || t("noMedia");
-   media.loading="lazy";
-  }
-  media.className="project-media";
-  card.appendChild(media);
- }
-
- const body=document.createElement("div");
- body.className="project-body";
-
- const heading=document.createElement("h3");
- heading.textContent=project.title || t("project");
- body.appendChild(heading);
-
- if(!galleryMode && project.description){
-  const desc=document.createElement("p");
-  desc.textContent=project.description;
-  body.appendChild(desc);
- }
-
- if(!galleryMode && project.location){
-  const place=document.createElement("div");
-  place.className="project-location";
-  place.textContent="📍 "+project.location;
-  body.appendChild(place);
- }
-
- card.appendChild(body);
- return card;
-}
-
-function renderProjects(projects){
- window.savedProjects=projects;
-
- const projectList=document.getElementById("projectList");
- const galleryList=document.getElementById("galleryList");
-
- projectList.replaceChildren();
- galleryList.replaceChildren();
-
- if(!projects.length){
-  const empty=document.createElement("div");
-  empty.className="empty";
-  empty.textContent=t("noProjects");
-  projectList.appendChild(empty);
-
-  const emptyGallery=document.createElement("div");
-  emptyGallery.className="empty";
-  emptyGallery.textContent=t("noProjects");
-  galleryList.appendChild(emptyGallery);
-  return;
- }
-
- projects.forEach(project=>{
-  projectList.appendChild(makeProjectCard(project,false));
-
-  if(project.image_url || project.video_url){
-   galleryList.appendChild(makeProjectCard(project,true));
-  }
- });
-
- if(!galleryList.children.length){
-  const empty=document.createElement("div");
-  empty.className="empty";
-  empty.textContent=t("noProjects");
-  galleryList.appendChild(empty);
- }
+const {data,error}=await db.from('company_settings').select('company_name,phone,email,managers,location').eq('id',1).maybeSingle();
+if(error){console.error(error);return}
+if(!data)return;
+$('brandName').textContent=data.company_name||'المبدع للمقاولات العامة';
+$('heroName').textContent=data.company_name||'المبدع للمقاولات العامة';
+$('contactName').textContent=data.company_name||'';
+$('footerName').textContent=data.company_name||'';
+$('contactPhone').textContent=data.phone||'';
+$('contactEmail').textContent=data.email||'';
+$('contactAddress').textContent=data.location||'';
+$('contactManagers').textContent=data.managers||'';
 }
 
 async function loadProjects(){
- const list=document.getElementById("projectList");
- list.innerHTML="";
- const loading=document.createElement("div");
- loading.className="loading";
- loading.textContent=t("loading");
- list.appendChild(loading);
-
- try{
-  const {data,error}=await db
-   .from("projects")
-   .select("id,title,description,image_url,video_url,location,created_at")
-   .order("created_at",{ascending:false});
-
-  if(error) throw error;
-  renderProjects(data || []);
- }catch(error){
-  console.error("Projects:",error.message);
-  list.replaceChildren();
-  const message=document.createElement("div");
-  message.className="empty";
-  message.textContent=t("error");
-  list.appendChild(message);
-  document.getElementById("galleryList").replaceChildren();
- }
+const box=$('projectList');
+box.innerHTML='';
+clearError('publicError');
+const {data,error}=await db.from('projects').select('id,title,description,image_url,video_url,location,created_at').order('created_at',{ascending:false});
+if(error){
+box.innerHTML='';
+showError('publicError','تعذر تحميل المشاريع: '+error.message);
+return;
+}
+if(!data||!data.length){
+box.innerHTML='<p class="muted">'+(translations[$('language').value]||translations.ar).noProjects+'</p>';
+return;
+}
+data.forEach(p=>{
+const card=document.createElement('article');
+card.className='card project';
+let media='';
+if(p.image_url)media='<img loading="lazy" src="'+encodeURI(p.image_url)+'" alt="">';
+else if(p.video_url)media='<video controls preload="metadata" src="'+encodeURI(p.video_url)+'"></video>';
+card.innerHTML=media+'<h3></h3><p></p><small class="muted"></small>';
+card.querySelector('h3').textContent=safeText(p.title);
+card.querySelector('p').textContent=safeText(p.description);
+card.querySelector('small').textContent=safeText(p.location);
+box.appendChild(card);
+});
 }
 
-document.getElementById("year").textContent=new Date().getFullYear();
+const isAdmin=new URLSearchParams(location.search).get('admin')==='1';
+if(isAdmin){
+$('site').classList.add('hidden');
+$('admin').style.display='block';
+}
 
-(async()=>{
- try{
-  const saved=localStorage.getItem("mobdia_lang");
-  setLanguage(saved || "ar");
- }catch(e){
-  setLanguage("ar");
- }
- applyCompany();
- await Promise.all([loadCompany(),loadProjects()]);
+async function verifyAdmin(){
+const {data:userData,error:userErr}=await db.auth.getUser();
+if(userErr||!userData.user)return false;
+const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',userData.user.id).maybeSingle();
+if(error)throw error;
+return !!data;
+}
+
+async function fillAdmin(){
+const {data,error}=await db.from('company_settings').select('*').eq('id',1).maybeSingle();
+if(error)throw error;
+if(data){
+$('companyName').value=data.company_name||'';
+$('companyPhone').value=data.phone||'';
+$('companyEmail').value=data.email||'';
+$('companyLocation').value=data.location||'';
+$('companyManagers').value=data.managers||'';
+}
+await listAdminProjects();
+}
+[11/30/2026 7:33 PM] A Azizi: async function listAdminProjects(){
+const box=$('adminProjects');
+box.innerHTML='';
+const {data,error}=await db.from('projects').select('id,title,image_url,video_url').order('created_at',{ascending:false});
+if(error)throw error;
+(data||[]).forEach(p=>{
+const d=document.createElement('div');
+d.className='card';
+const h=document.createElement('b');
+h.textContent=p.title||'بدون عنوان';
+const b=document.createElement('button');
+b.textContent='حذف';
+b.className='secondary';
+b.style.marginTop='10px';
+b.onclick=()=>deleteProject(p);
+d.append(h,b);
+box.appendChild(d);
+});
+}
+
+async function activateAdmin(){
+try{
+const ok=await verifyAdmin();
+if(!ok){
+$('loginBox').classList.remove('hidden');
+$('adminArea').classList.add('hidden');
+showError('adminError','هذا الحساب ليس ضمن قائمة مديري الموقع. تحقق من صلاحية admin_users.');
+return;
+}
+clearError('adminError');
+$('loginBox').classList.add('hidden');
+$('adminArea').classList.remove('hidden');
+await fillAdmin();
+}catch(e){
+showError('adminError','خطأ في التحقق أو تحميل البيانات: '+e.message);
+}
+}
+
+$('loginBtn').onclick=async()=>{
+clearError('adminError');
+const email=$('loginEmail').value.trim();
+const password=$('loginPassword').value;
+if(!email||!password){showError('adminError','أدخل البريد الإلكتروني وكلمة المرور.');return;}
+const {error}=await db.auth.signInWithPassword({email,password});
+if(error){showError('adminError','فشل تسجيل الدخول: '+error.message);return;}
+await activateAdmin();
+};
+
+$('saveCompany').onclick=async()=>{
+try{
+const ok=await verifyAdmin();
+if(!ok)throw new Error('لا توجد صلاحية إدارة');
+const values={
+id:1,
+company_name:$('companyName').value.trim(),
+phone:$('companyPhone').value.trim(),
+email:$('companyEmail').value.trim(),
+location:$('companyLocation').value.trim(),
+managers:$('companyManagers').value.trim(),
+updated_at:new Date().toISOString()
+};
+const {error}=await db.from('company_settings').upsert(values,{onConflict:'id'});
+if(error)throw error;
+$('adminStatus').textContent='تم حفظ بيانات الشركة بنجاح.';
+}catch(e){showError('adminError','لم يتم الحفظ: '+e.message);}
+};
+
+$('addProject').onclick=async()=>{
+const status=$('uploadStatus');
+status.className='notice';
+try{
+const ok=await verifyAdmin();
+if(!ok)throw new Error('لا توجد صلاحية إدارة');
+const file=$('projectFile').files[0];
+if(!file)throw new Error('اختر صورة أو فيديو أولاً');
+const title=$('projectTitle').value.trim();
+if(!title)throw new Error('اكتب اسم المشروع');
+if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))throw new Error('الملف يجب أن يكون صورة أو فيديو');
+status.textContent='جارٍ رفع الملف...';
+const ext=(file.name.split('.').pop()||'file').toLowerCase().replace(/[^a-z0-9]/g,'');
+const path=Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
+const {error:upErr}=await db.storage.from('project-media').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+if(upErr)throw upErr;
+const {data:urlData}=db.storage.from('project-media').getPublicUrl(path);
+const record={
+title,
+description:$('projectDescription').value.trim(),
+location:$('projectLocation').value.trim(),
+image_url:file.type.startsWith('image/')?urlData.publicUrl:null,
+video_url:file.type.startsWith('video/')?urlData.publicUrl:null
+};
+const {error:insertErr}=await db.from('projects').insert(record);
+if(insertErr)throw insertErr;
+status.textContent='تم رفع الملف وإضافة المشروع بنجاح.';
+$('projectTitle').value='';
+$('projectDescription').value='';
+$('projectLocation').value='';
+$('projectFile').value='';
+await listAdminProjects();
+}catch(e){
+status.className='notice error';
+status.textContent='فشل إضافة المشروع: '+e.message;
+}
+};
+
+async function deleteProject(p){
+if(!confirm('هل تريد حذف هذا المشروع؟'))return;
+try{
+const {error}=await db.from('projects').delete().eq('id',p.id);
+if(error)throw error;
+await listAdminProjects();
+}catch(e){showError('adminError','تعذر الحذف: '+e.message);}
+}
+
+$('logoutBtn').onclick=async()=>{
+await db.auth.signOut();
+location.href='./';
+};
+[11/30/2026 7:33 PM] A Azizi: (async()=>{
+if(isAdmin){
+const {data}=await db.auth.getSession();
+if(data.session)await activateAdmin();
+}else{
+await loadCompany();
+await loadProjects();
+}
 })();
 </script>
 </body>
